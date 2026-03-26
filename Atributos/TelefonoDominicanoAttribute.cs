@@ -12,7 +12,7 @@ namespace PeluqueriaElCojo.Atributos
         {
             if (valor == null || string.IsNullOrEmpty(valor.ToString())) return true;
 
-            // Regex simple para formatos dominicanos: 809-000-0000 o 8090000000
+            
             string patron = @"^(809|829|849)[ -]?\d{3}[ -]?\d{4}$";
             return Regex.IsMatch(valor.ToString(), patron);
         }
