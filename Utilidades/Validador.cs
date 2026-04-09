@@ -31,3 +31,4 @@ namespace PeluqueriaElCojo.Utilidades
         }
     }
 }
+//Sincronizando
