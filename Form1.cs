@@ -87,6 +87,8 @@ namespace peluqueria_el_cojo
                 // Le decimos a la tabla que se limpie y vuelva a cargar la lista
                 dgvClientes.DataSource = null;
                 dgvClientes.DataSource = listaClientes;
+
+                ActualizarCombosFacturacion();
             }
         }
 
@@ -131,6 +133,7 @@ namespace peluqueria_el_cojo
 
                     // Actualizamos la tabla
                     ActualizarTablaEmpleados();
+                    ActualizarCombosFacturacion();
                 }
             }
             catch (FormatException)
