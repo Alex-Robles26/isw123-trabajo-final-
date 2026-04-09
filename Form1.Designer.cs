@@ -77,10 +77,24 @@
             this.dgvProductos = new System.Windows.Forms.DataGridView();
             this.btnDuplicarProducto = new System.Windows.Forms.Button();
             this.btnGuardarProducto = new System.Windows.Forms.Button();
+            this.cmbClienteFac = new System.Windows.Forms.ComboBox();
+            this.cmbBarberoFac = new System.Windows.Forms.ComboBox();
+            this.cmbServicios = new System.Windows.Forms.ComboBox();
+            this.cmbProductos = new System.Windows.Forms.ComboBox();
+            this.btnAgregarServicio = new System.Windows.Forms.Button();
+            this.btnAgregarProducto = new System.Windows.Forms.Button();
+            this.lbxFactura = new System.Windows.Forms.ListBox();
+            this.btnGenerarFactura = new System.Windows.Forms.Button();
+            this.txtReciboFinal = new System.Windows.Forms.TextBox();
+            this.label19 = new System.Windows.Forms.Label();
+            this.label20 = new System.Windows.Forms.Label();
+            this.label21 = new System.Windows.Forms.Label();
+            this.label22 = new System.Windows.Forms.Label();
             this.tabControl1.SuspendLayout();
             this.tabPage1.SuspendLayout();
             this.tabPage2.SuspendLayout();
             this.tabPage3.SuspendLayout();
+            this.tabPage4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvClientes)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvEmpleados)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvProductos)).BeginInit();
@@ -173,9 +187,22 @@
             // 
             // tabPage4
             // 
+            this.tabPage4.Controls.Add(this.label22);
+            this.tabPage4.Controls.Add(this.label21);
+            this.tabPage4.Controls.Add(this.label20);
+            this.tabPage4.Controls.Add(this.label19);
+            this.tabPage4.Controls.Add(this.txtReciboFinal);
+            this.tabPage4.Controls.Add(this.btnGenerarFactura);
+            this.tabPage4.Controls.Add(this.lbxFactura);
+            this.tabPage4.Controls.Add(this.btnAgregarProducto);
+            this.tabPage4.Controls.Add(this.btnAgregarServicio);
+            this.tabPage4.Controls.Add(this.cmbProductos);
+            this.tabPage4.Controls.Add(this.cmbServicios);
+            this.tabPage4.Controls.Add(this.cmbBarberoFac);
+            this.tabPage4.Controls.Add(this.cmbClienteFac);
             this.tabPage4.Location = new System.Drawing.Point(4, 25);
             this.tabPage4.Name = "tabPage4";
-            this.tabPage4.Size = new System.Drawing.Size(192, 71);
+            this.tabPage4.Size = new System.Drawing.Size(768, 397);
             this.tabPage4.TabIndex = 3;
             this.tabPage4.Text = "Facturación";
             this.tabPage4.UseVisualStyleBackColor = true;
@@ -552,6 +579,122 @@
             this.btnGuardarProducto.UseVisualStyleBackColor = true;
             this.btnGuardarProducto.Click += new System.EventHandler(this.btnGuardarProducto_Click);
             // 
+            // cmbClienteFac
+            // 
+            this.cmbClienteFac.FormattingEnabled = true;
+            this.cmbClienteFac.Location = new System.Drawing.Point(80, 17);
+            this.cmbClienteFac.Name = "cmbClienteFac";
+            this.cmbClienteFac.Size = new System.Drawing.Size(121, 24);
+            this.cmbClienteFac.TabIndex = 0;
+            // 
+            // cmbBarberoFac
+            // 
+            this.cmbBarberoFac.FormattingEnabled = true;
+            this.cmbBarberoFac.Location = new System.Drawing.Point(80, 47);
+            this.cmbBarberoFac.Name = "cmbBarberoFac";
+            this.cmbBarberoFac.Size = new System.Drawing.Size(121, 24);
+            this.cmbBarberoFac.TabIndex = 1;
+            // 
+            // cmbServicios
+            // 
+            this.cmbServicios.FormattingEnabled = true;
+            this.cmbServicios.Location = new System.Drawing.Point(80, 84);
+            this.cmbServicios.Name = "cmbServicios";
+            this.cmbServicios.Size = new System.Drawing.Size(121, 24);
+            this.cmbServicios.TabIndex = 2;
+            // 
+            // cmbProductos
+            // 
+            this.cmbProductos.FormattingEnabled = true;
+            this.cmbProductos.Location = new System.Drawing.Point(80, 144);
+            this.cmbProductos.Name = "cmbProductos";
+            this.cmbProductos.Size = new System.Drawing.Size(121, 24);
+            this.cmbProductos.TabIndex = 3;
+            // 
+            // btnAgregarServicio
+            // 
+            this.btnAgregarServicio.Location = new System.Drawing.Point(80, 115);
+            this.btnAgregarServicio.Name = "btnAgregarServicio";
+            this.btnAgregarServicio.Size = new System.Drawing.Size(121, 23);
+            this.btnAgregarServicio.TabIndex = 4;
+            this.btnAgregarServicio.Text = "Agregar Servicio";
+            this.btnAgregarServicio.UseVisualStyleBackColor = true;
+            this.btnAgregarServicio.Click += new System.EventHandler(this.btnAgregarServicio_Click);
+            // 
+            // btnAgregarProducto
+            // 
+            this.btnAgregarProducto.Location = new System.Drawing.Point(80, 175);
+            this.btnAgregarProducto.Name = "btnAgregarProducto";
+            this.btnAgregarProducto.Size = new System.Drawing.Size(121, 23);
+            this.btnAgregarProducto.TabIndex = 5;
+            this.btnAgregarProducto.Text = "Agregar Producto";
+            this.btnAgregarProducto.UseVisualStyleBackColor = true;
+            this.btnAgregarProducto.Click += new System.EventHandler(this.btnAgregarProducto_Click);
+            // 
+            // lbxFactura
+            // 
+            this.lbxFactura.FormattingEnabled = true;
+            this.lbxFactura.ItemHeight = 16;
+            this.lbxFactura.Location = new System.Drawing.Point(14, 204);
+            this.lbxFactura.Name = "lbxFactura";
+            this.lbxFactura.Size = new System.Drawing.Size(273, 100);
+            this.lbxFactura.TabIndex = 6;
+            // 
+            // btnGenerarFactura
+            // 
+            this.btnGenerarFactura.Location = new System.Drawing.Point(39, 334);
+            this.btnGenerarFactura.Name = "btnGenerarFactura";
+            this.btnGenerarFactura.Size = new System.Drawing.Size(121, 50);
+            this.btnGenerarFactura.TabIndex = 7;
+            this.btnGenerarFactura.Text = "Generar Factura";
+            this.btnGenerarFactura.UseVisualStyleBackColor = true;
+            this.btnGenerarFactura.Click += new System.EventHandler(this.btnGenerarFactura_Click);
+            // 
+            // txtReciboFinal
+            // 
+            this.txtReciboFinal.Location = new System.Drawing.Point(336, 17);
+            this.txtReciboFinal.Multiline = true;
+            this.txtReciboFinal.Name = "txtReciboFinal";
+            this.txtReciboFinal.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this.txtReciboFinal.Size = new System.Drawing.Size(418, 378);
+            this.txtReciboFinal.TabIndex = 8;
+            // 
+            // label19
+            // 
+            this.label19.AutoSize = true;
+            this.label19.Location = new System.Drawing.Point(21, 17);
+            this.label19.Name = "label19";
+            this.label19.Size = new System.Drawing.Size(48, 16);
+            this.label19.TabIndex = 9;
+            this.label19.Text = "Cliente";
+            // 
+            // label20
+            // 
+            this.label20.AutoSize = true;
+            this.label20.Location = new System.Drawing.Point(24, 47);
+            this.label20.Name = "label20";
+            this.label20.Size = new System.Drawing.Size(56, 16);
+            this.label20.TabIndex = 10;
+            this.label20.Text = "Barbero";
+            // 
+            // label21
+            // 
+            this.label21.AutoSize = true;
+            this.label21.Location = new System.Drawing.Point(11, 87);
+            this.label21.Name = "label21";
+            this.label21.Size = new System.Drawing.Size(63, 16);
+            this.label21.TabIndex = 11;
+            this.label21.Text = "Servicios";
+            // 
+            // label22
+            // 
+            this.label22.AutoSize = true;
+            this.label22.Location = new System.Drawing.Point(6, 147);
+            this.label22.Name = "label22";
+            this.label22.Size = new System.Drawing.Size(68, 16);
+            this.label22.TabIndex = 12;
+            this.label22.Text = "Productos";
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -567,6 +710,8 @@
             this.tabPage2.PerformLayout();
             this.tabPage3.ResumeLayout(false);
             this.tabPage3.PerformLayout();
+            this.tabPage4.ResumeLayout(false);
+            this.tabPage4.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvClientes)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvEmpleados)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvProductos)).EndInit();
@@ -625,6 +770,19 @@
         private System.Windows.Forms.TextBox txtCategoriaProd;
         private System.Windows.Forms.TextBox txtNombreProd;
         private System.Windows.Forms.TextBox txtCodigoProd;
+        private System.Windows.Forms.Button btnAgregarProducto;
+        private System.Windows.Forms.Button btnAgregarServicio;
+        private System.Windows.Forms.ComboBox cmbProductos;
+        private System.Windows.Forms.ComboBox cmbServicios;
+        private System.Windows.Forms.ComboBox cmbBarberoFac;
+        private System.Windows.Forms.ComboBox cmbClienteFac;
+        private System.Windows.Forms.Label label22;
+        private System.Windows.Forms.Label label21;
+        private System.Windows.Forms.Label label20;
+        private System.Windows.Forms.Label label19;
+        private System.Windows.Forms.TextBox txtReciboFinal;
+        private System.Windows.Forms.Button btnGenerarFactura;
+        private System.Windows.Forms.ListBox lbxFactura;
     }
 }
 

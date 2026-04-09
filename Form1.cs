@@ -18,6 +18,9 @@ namespace peluqueria_el_cojo
         private List<Cliente> listaClientes = new List<Cliente>();
         private List<Empleado> listaEmpleados = new List<Empleado>();
         private List<Producto> listaProductos = new List<Producto>();
+        // --- VARIABLES PARA FACTURACIÓN ---
+        private List<IFacturable> carritoCompras = new List<IFacturable>();
+        private List<Servicio> catalogoServicios = new List<Servicio>();
         public Form1()
         {
             InitializeComponent();
@@ -29,8 +32,30 @@ namespace peluqueria_el_cojo
             cmbRolEmp.Items.Add("Barbero");
             cmbRolEmp.Items.Add("Administrador");
             cmbRolEmp.SelectedIndex = 0; // Selecciona el primero por defecto
+
+            catalogoServicios.Add(new CorteNormal { PrecioBase = 400 });
+            catalogoServicios.Add(new Degradado { PrecioBase = 400, Nivel = 2 });
+            catalogoServicios.Add(new Afeitado { PrecioBase = 250, ConToallaCaliente = true });
+            catalogoServicios.Add(new CorteCejas { PrecioBase = 150 });
+
+            cmbServicios.DataSource = catalogoServicios;
+            cmbServicios.DisplayMember = "NombreServicio";
         }
 
+        private void ActualizarCombosFacturacion()
+        {
+            cmbClienteFac.DataSource = null;
+            cmbClienteFac.DataSource = listaClientes;
+            cmbClienteFac.DisplayMember = "Nombre";
+
+            cmbBarberoFac.DataSource = null;
+            cmbBarberoFac.DataSource = listaEmpleados;
+            cmbBarberoFac.DisplayMember = "Nombre";
+
+            cmbProductos.DataSource = null;
+            cmbProductos.DataSource = listaProductos;
+            cmbProductos.DisplayMember = "Nombre";
+        }
         private void btnGuardarCliente_Click(object sender, EventArgs e)
         {
             // 1. Armamos el cliente con lo que escribiste en la pantalla
@@ -230,5 +255,77 @@ namespace peluqueria_el_cojo
 
             MessageBox.Show("¡Producto duplicado correctamente usando ICloneable!", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
+
+        private void btnAgregarServicio_Click(object sender, EventArgs e)
+        {
+            if (cmbServicios.SelectedItem != null)
+            {
+                Servicio servicioSeleccionado = (Servicio)cmbServicios.SelectedItem;
+                carritoCompras.Add(servicioSeleccionado); // IFacturable en acción
+                lbxFactura.Items.Add(servicioSeleccionado.GenerarLineaRecibo());
+            }
+        }
+
+        private void btnAgregarProducto_Click(object sender, EventArgs e)
+        {
+            if (cmbProductos.SelectedItem != null)
+            {
+                Producto productoSeleccionado = (Producto)cmbProductos.SelectedItem;
+
+                if (productoSeleccionado.Stock <= 0)
+                {
+                    MessageBox.Show("No hay stock disponible de este producto.", "Sin Stock", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                carritoCompras.Add(productoSeleccionado); // IFacturable en acción
+                lbxFactura.Items.Add(productoSeleccionado.GenerarLineaRecibo());
+
+                // Descontamos 1 del inventario
+                productoSeleccionado.Stock -= 1;
+                ActualizarTablaProductos();
+            }
+        }
+
+        private void btnGenerarFactura_Click(object sender, EventArgs e)
+        {
+            if (cmbClienteFac.SelectedItem == null || cmbBarberoFac.SelectedItem == null)
+            {
+                MessageBox.Show("Debe seleccionar un Cliente y un Barbero.", "Faltan datos", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (carritoCompras.Count == 0)
+            {
+                MessageBox.Show("Agregue al menos un servicio o producto a la factura.", "Carrito vacío", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            Cliente cliente = (Cliente)cmbClienteFac.SelectedItem;
+            Empleado barbero = (Empleado)cmbBarberoFac.SelectedItem;
+
+            // --- ESTA ES LA LÍNEA QUE CAMBIAMOS ---
+            // Ahora llama al método exacto que tienes en tu clase GeneradorReportes
+            string reciboTextual = GeneradorReportes.GenerarReciboCliente(cliente.Nombre, barbero.Nombre, carritoCompras, cliente.ObtenerPorcentajeDescuento());
+
+            // Lo mostramos en la pantalla (en la caja de texto grande)
+            txtReciboFinal.Text = reciboTextual;
+
+            // Le sumamos las ventas al barbero para su ranking
+            decimal totalVentaBarbero = 0;
+            foreach (var item in carritoCompras) totalVentaBarbero += item.CalcularPrecio();
+            barbero.VentasMes += totalVentaBarbero;
+
+            // Le sumamos una visita al cliente (para fidelidad)
+            cliente.CantidadVisitas += 1;
+
+            MessageBox.Show("¡Factura generada con éxito!", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            // Limpiamos el carrito para el siguiente cliente
+            carritoCompras.Clear();
+            lbxFactura.Items.Clear();
+            ActualizarTablaEmpleados(); // Para que se vea la nueva venta del barbero
+        
+    }
     }
 }
