@@ -40,8 +40,10 @@
             this.cmbTipoCliente = new System.Windows.Forms.ComboBox();
             this.btnGuardarCliente = new System.Windows.Forms.Button();
             this.label3 = new System.Windows.Forms.Label();
+            this.dgvClientes = new System.Windows.Forms.DataGridView();
             this.tabControl1.SuspendLayout();
             this.tabPage1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvClientes)).BeginInit();
             this.SuspendLayout();
             // 
             // tabControl1
@@ -58,6 +60,7 @@
             // 
             // tabPage1
             // 
+            this.tabPage1.Controls.Add(this.dgvClientes);
             this.tabPage1.Controls.Add(this.label3);
             this.tabPage1.Controls.Add(this.btnGuardarCliente);
             this.tabPage1.Controls.Add(this.cmbTipoCliente);
@@ -103,14 +106,14 @@
             // 
             // txtNombre
             // 
-            this.txtNombre.Location = new System.Drawing.Point(317, 72);
+            this.txtNombre.Location = new System.Drawing.Point(127, 56);
             this.txtNombre.Name = "txtNombre";
             this.txtNombre.Size = new System.Drawing.Size(132, 22);
             this.txtNombre.TabIndex = 0;
             // 
             // txtTelefono
             // 
-            this.txtTelefono.Location = new System.Drawing.Point(317, 112);
+            this.txtTelefono.Location = new System.Drawing.Point(127, 96);
             this.txtTelefono.Name = "txtTelefono";
             this.txtTelefono.Size = new System.Drawing.Size(132, 22);
             this.txtTelefono.TabIndex = 1;
@@ -118,7 +121,7 @@
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(232, 78);
+            this.label1.Location = new System.Drawing.Point(42, 62);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(56, 16);
             this.label1.TabIndex = 2;
@@ -127,7 +130,7 @@
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(232, 115);
+            this.label2.Location = new System.Drawing.Point(42, 99);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(61, 16);
             this.label2.TabIndex = 3;
@@ -136,14 +139,14 @@
             // cmbTipoCliente
             // 
             this.cmbTipoCliente.FormattingEnabled = true;
-            this.cmbTipoCliente.Location = new System.Drawing.Point(317, 160);
+            this.cmbTipoCliente.Location = new System.Drawing.Point(127, 144);
             this.cmbTipoCliente.Name = "cmbTipoCliente";
             this.cmbTipoCliente.Size = new System.Drawing.Size(132, 24);
             this.cmbTipoCliente.TabIndex = 4;
             // 
             // btnGuardarCliente
             // 
-            this.btnGuardarCliente.Location = new System.Drawing.Point(306, 218);
+            this.btnGuardarCliente.Location = new System.Drawing.Point(116, 202);
             this.btnGuardarCliente.Name = "btnGuardarCliente";
             this.btnGuardarCliente.Size = new System.Drawing.Size(143, 56);
             this.btnGuardarCliente.TabIndex = 5;
@@ -154,11 +157,21 @@
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(232, 163);
+            this.label3.Location = new System.Drawing.Point(42, 147);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(79, 16);
             this.label3.TabIndex = 6;
             this.label3.Text = "Tipo Cliente";
+            // 
+            // dgvClientes
+            // 
+            this.dgvClientes.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvClientes.Location = new System.Drawing.Point(337, 56);
+            this.dgvClientes.Name = "dgvClientes";
+            this.dgvClientes.RowHeadersWidth = 51;
+            this.dgvClientes.RowTemplate.Height = 24;
+            this.dgvClientes.Size = new System.Drawing.Size(240, 150);
+            this.dgvClientes.TabIndex = 7;
             // 
             // Form1
             // 
@@ -171,6 +184,7 @@
             this.tabControl1.ResumeLayout(false);
             this.tabPage1.ResumeLayout(false);
             this.tabPage1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvClientes)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -189,6 +203,7 @@
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.TextBox txtTelefono;
         private System.Windows.Forms.TextBox txtNombre;
+        private System.Windows.Forms.DataGridView dgvClientes;
     }
 }
 
