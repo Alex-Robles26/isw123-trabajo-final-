@@ -149,6 +149,7 @@
             this.btnGuardarCliente.TabIndex = 5;
             this.btnGuardarCliente.Text = "Guardar Cliente";
             this.btnGuardarCliente.UseVisualStyleBackColor = true;
+            this.btnGuardarCliente.Click += new System.EventHandler(this.btnGuardarCliente_Click);
             // 
             // label3
             // 
