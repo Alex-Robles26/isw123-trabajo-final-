@@ -17,6 +17,7 @@ namespace peluqueria_el_cojo
         // Esta lista es nuestra "base de datos" temporal en memoria
         private List<Cliente> listaClientes = new List<Cliente>();
         private List<Empleado> listaEmpleados = new List<Empleado>();
+        private List<Producto> listaProductos = new List<Producto>();
         public Form1()
         {
             InitializeComponent();
@@ -83,7 +84,7 @@ namespace peluqueria_el_cojo
                     // Usamos decimal.Parse, por eso lo ponemos dentro de un try-catch
                     SalarioBase = string.IsNullOrWhiteSpace(txtSalarioBase.Text) ? 0 : decimal.Parse(txtSalarioBase.Text),
                     PorcentajeComision = string.IsNullOrWhiteSpace(txtComision.Text) ? 0 : decimal.Parse(txtComision.Text),
-                   
+                    VentasMes = string.IsNullOrWhiteSpace(txtVentasMes.Text) ? 0 : decimal.Parse(txtVentasMes.Text)
                 };
 
                 // Usamos nuestro Validador
@@ -101,7 +102,7 @@ namespace peluqueria_el_cojo
                     // Limpiamos los campos
                     txtNombreEmp.Clear(); txtApodoEmp.Clear(); txtCedulaEmp.Clear();
                     txtTelefonoEmp.Clear(); txtSalarioBase.Clear(); txtComision.Clear();
-                    
+                    txtVentasMes.Clear();
 
                     // Actualizamos la tabla
                     ActualizarTablaEmpleados();
@@ -134,6 +135,100 @@ namespace peluqueria_el_cojo
             ActualizarTablaEmpleados();
 
             MessageBox.Show("Empleados ordenados por ventas (Ranking del Mes).", "Ranking", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void label6_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnGuardarProducto_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                Producto nuevoProducto = new Producto
+                {
+                    Codigo = txtCodigoProd.Text,
+                    Nombre = txtNombreProd.Text,
+                    Categoria = txtCategoriaProd.Text,
+                    Precio = string.IsNullOrWhiteSpace(txtPrecioProd.Text) ? 0 : decimal.Parse(txtPrecioProd.Text),
+                    Costo = string.IsNullOrWhiteSpace(txtCostoProd.Text) ? 0 : decimal.Parse(txtCostoProd.Text),
+                    Stock = string.IsNullOrWhiteSpace(txtStockProd.Text) ? 0 : int.Parse(txtStockProd.Text),
+                    StockMinimo = string.IsNullOrWhiteSpace(txtStockMinProd.Text) ? 0 : int.Parse(txtStockMinProd.Text)
+                };
+
+                // Validamos con Reflection
+                List<string> errores = Validador.Validar(nuevoProducto);
+                if (errores.Count > 0)
+                {
+                    MessageBox.Show(string.Join("\n", errores), "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                // --- MAGIA DE IEquatable<T> ---
+                // El método .Contains() internamente llama al método Equals() que programaste en Producto.cs
+                // Así evitamos que se guarden dos productos con el mismo código.
+                if (listaProductos.Contains(nuevoProducto))
+                {
+                    MessageBox.Show("¡Error! Ya existe un producto registrado con el código: " + nuevoProducto.Codigo, "Duplicado detectado", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                listaProductos.Add(nuevoProducto);
+
+                // Verificamos si el stock está bajo como pide el requerimiento
+                if (nuevoProducto.EsStockBajo())
+                {
+                    MessageBox.Show("¡Atención! El producto se guardó, pero su stock actual está por debajo del mínimo.", "Alerta de Stock", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+                else
+                {
+                    MessageBox.Show("¡Producto guardado correctamente!", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+
+                // Limpiamos los campos
+                txtCodigoProd.Clear(); txtNombreProd.Clear(); txtCategoriaProd.Clear();
+                txtPrecioProd.Clear(); txtCostoProd.Clear(); txtStockProd.Clear(); txtStockMinProd.Clear();
+
+                ActualizarTablaProductos();
+            }
+            catch (FormatException)
+            {
+                MessageBox.Show("Ingrese números válidos para Precios y Stock.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+
+
+        }
+        private void ActualizarTablaProductos()
+        {
+            dgvProductos.DataSource = null;
+            dgvProductos.DataSource = listaProductos;
+        }
+
+        private void btnDuplicarProducto_Click(object sender, EventArgs e)
+        {
+            // Verificamos que haya seleccionado algo en la tabla
+            if (dgvProductos.CurrentRow == null || dgvProductos.CurrentRow.Index < 0)
+            {
+                MessageBox.Show("Seleccione un producto de la tabla para duplicarlo.", "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            // Obtenemos el producto seleccionado
+            Producto productoOriginal = (Producto)dgvProductos.CurrentRow.DataBoundItem;
+
+            // --- MAGIA DE ICloneable ---
+            // Clonamos el objeto exactamente en memoria
+            Producto productoClonado = (Producto)productoOriginal.Clone();
+
+            // Le cambiamos el código un poco para que no choque con el IEquatable
+            productoClonado.Codigo = productoOriginal.Codigo + "-COPIA";
+            productoClonado.Nombre = "Copia de " + productoOriginal.Nombre;
+
+            listaProductos.Add(productoClonado);
+            ActualizarTablaProductos();
+
+            MessageBox.Show("¡Producto duplicado correctamente usando ICloneable!", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
     }
 }
