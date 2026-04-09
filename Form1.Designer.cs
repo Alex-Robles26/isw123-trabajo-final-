@@ -55,13 +55,13 @@
             this.label9 = new System.Windows.Forms.Label();
             this.btnGuardarEmpleado = new System.Windows.Forms.Button();
             this.btnRanking = new System.Windows.Forms.Button();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
+            this.dgvEmpleados = new System.Windows.Forms.DataGridView();
             this.cmbRolEmp = new System.Windows.Forms.ComboBox();
             this.tabControl1.SuspendLayout();
             this.tabPage1.SuspendLayout();
             this.tabPage2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvClientes)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvEmpleados)).BeginInit();
             this.SuspendLayout();
             // 
             // tabControl1
@@ -97,7 +97,7 @@
             // tabPage2
             // 
             this.tabPage2.Controls.Add(this.cmbRolEmp);
-            this.tabPage2.Controls.Add(this.dataGridView1);
+            this.tabPage2.Controls.Add(this.dgvEmpleados);
             this.tabPage2.Controls.Add(this.btnRanking);
             this.tabPage2.Controls.Add(this.btnGuardarEmpleado);
             this.tabPage2.Controls.Add(this.label9);
@@ -312,6 +312,7 @@
             this.btnGuardarEmpleado.TabIndex = 12;
             this.btnGuardarEmpleado.Text = "Guardar Empleado";
             this.btnGuardarEmpleado.UseVisualStyleBackColor = true;
+            this.btnGuardarEmpleado.Click += new System.EventHandler(this.btnGuardarEmpleado_Click);
             // 
             // btnRanking
             // 
@@ -321,16 +322,17 @@
             this.btnRanking.TabIndex = 13;
             this.btnRanking.Text = "Mostrar Ranking";
             this.btnRanking.UseVisualStyleBackColor = true;
+            this.btnRanking.Click += new System.EventHandler(this.btnRanking_Click);
             // 
-            // dataGridView1
+            // dgvEmpleados
             // 
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(327, 80);
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.RowHeadersWidth = 51;
-            this.dataGridView1.RowTemplate.Height = 24;
-            this.dataGridView1.Size = new System.Drawing.Size(415, 239);
-            this.dataGridView1.TabIndex = 14;
+            this.dgvEmpleados.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvEmpleados.Location = new System.Drawing.Point(327, 80);
+            this.dgvEmpleados.Name = "dgvEmpleados";
+            this.dgvEmpleados.RowHeadersWidth = 51;
+            this.dgvEmpleados.RowTemplate.Height = 24;
+            this.dgvEmpleados.Size = new System.Drawing.Size(415, 239);
+            this.dgvEmpleados.TabIndex = 14;
             // 
             // cmbRolEmp
             // 
@@ -355,7 +357,7 @@
             this.tabPage2.ResumeLayout(false);
             this.tabPage2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvClientes)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvEmpleados)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -389,7 +391,7 @@
         private System.Windows.Forms.TextBox txtCedulaEmp;
         private System.Windows.Forms.TextBox txtApodoEmp;
         private System.Windows.Forms.TextBox txtNombreEmp;
-        private System.Windows.Forms.DataGridView dataGridView1;
+        private System.Windows.Forms.DataGridView dgvEmpleados;
         private System.Windows.Forms.ComboBox cmbRolEmp;
     }
 }

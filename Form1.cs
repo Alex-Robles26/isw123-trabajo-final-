@@ -16,12 +16,18 @@ namespace peluqueria_el_cojo
     {
         // Esta lista es nuestra "base de datos" temporal en memoria
         private List<Cliente> listaClientes = new List<Cliente>();
+        private List<Empleado> listaEmpleados = new List<Empleado>();
         public Form1()
         {
             InitializeComponent();
        
         // Esto llena el ComboBox automáticamente con: Nuevo, Regular, VIP
         cmbTipoCliente.DataSource = Enum.GetValues(typeof(TipoCliente));
+
+            // Llenamos los roles del empleado
+            cmbRolEmp.Items.Add("Barbero");
+            cmbRolEmp.Items.Add("Administrador");
+            cmbRolEmp.SelectedIndex = 0; // Selecciona el primero por defecto
         }
 
         private void btnGuardarCliente_Click(object sender, EventArgs e)
@@ -61,6 +67,73 @@ namespace peluqueria_el_cojo
         private void label5_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void btnGuardarEmpleado_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                Empleado nuevoEmpleado = new Empleado
+                {
+                    Nombre = txtNombreEmp.Text,
+                    Apodo = txtApodoEmp.Text,
+                    Cedula = txtCedulaEmp.Text,
+                    Telefono = txtTelefonoEmp.Text,
+                    Rol = cmbRolEmp.SelectedItem.ToString(),
+                    // Usamos decimal.Parse, por eso lo ponemos dentro de un try-catch
+                    SalarioBase = string.IsNullOrWhiteSpace(txtSalarioBase.Text) ? 0 : decimal.Parse(txtSalarioBase.Text),
+                    PorcentajeComision = string.IsNullOrWhiteSpace(txtComision.Text) ? 0 : decimal.Parse(txtComision.Text),
+                   
+                };
+
+                // Usamos nuestro Validador
+                List<string> errores = Validador.Validar(nuevoEmpleado);
+
+                if (errores.Count > 0)
+                {
+                    MessageBox.Show(string.Join("\n", errores), "Error de Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+                else
+                {
+                    listaEmpleados.Add(nuevoEmpleado);
+                    MessageBox.Show("¡Empleado guardado correctamente!", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                    // Limpiamos los campos
+                    txtNombreEmp.Clear(); txtApodoEmp.Clear(); txtCedulaEmp.Clear();
+                    txtTelefonoEmp.Clear(); txtSalarioBase.Clear(); txtComision.Clear();
+                    
+
+                    // Actualizamos la tabla
+                    ActualizarTablaEmpleados();
+                }
+            }
+            catch (FormatException)
+            {
+                MessageBox.Show("Por favor, ingrese valores numéricos válidos para Salario, Comisión y Ventas.", "Error de Formato", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+        // Método auxiliar para actualizar la tabla
+        private void ActualizarTablaEmpleados()
+        {
+            dgvEmpleados.DataSource = null;
+            dgvEmpleados.DataSource = listaEmpleados;
+        }
+
+        private void btnRanking_Click(object sender, EventArgs e)
+        {
+            if (listaEmpleados.Count == 0)
+            {
+                MessageBox.Show("No hay empleados registrados para mostrar el ranking.", "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            // ¡Aquí ocurre la magia del IComparable! .Sort() sabe cómo ordenarlos gracias a lo que programaste
+            listaEmpleados.Sort();
+
+            // Actualizamos la tabla para verlos ordenados
+            ActualizarTablaEmpleados();
+
+            MessageBox.Show("Empleados ordenados por ventas (Ranking del Mes).", "Ranking", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
     }
 }
