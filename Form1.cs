@@ -57,5 +57,10 @@ namespace peluqueria_el_cojo
                 dgvClientes.DataSource = listaClientes;
             }
         }
+
+        private void label5_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
