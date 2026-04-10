@@ -1,8 +1,8 @@
 # 💈 Peluquería El Cojo - Sistema de Gestión
 
 ## 👤 Información del Estudiante
-- **Nombre:** [Escribe tu nombre completo aquí]
-- **Matrícula:** [Escribe tu matrícula aquí]
+- **Nombre:** Manaury Robles
+- **Matrícula:** 2023-3786
 - **Asignatura:** ISW-123 Programación Media
 - **Profesor:** Ing. Ivan Zorrilla
 
