@@ -6,6 +6,8 @@ namespace PeluqueriaElCojo.Modelos
     // CONCEPTO: IEquatable<T> e ICloneable (Valen 2.0 puntos)
     public class Producto : IEquatable<Producto>, ICloneable, IFacturable
     {
+
+        public int Id { get; set; }
         [Requerido("El código del producto es obligatorio.")]
         public string Codigo { get; set; }
 

@@ -16,7 +16,19 @@ namespace peluqueria_el_cojo
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new Form1());
+            // 1. Abrimos el Login
+            FrmLogin login = new FrmLogin();
+
+            // 2. Solo si el login da "OK", arrancamos el Form1 principal
+            if (login.ShowDialog() == DialogResult.OK)
+            {
+                Application.Run(new Form1());
+            }
+            else
+            {
+                // Si el usuario cierra el login con la 'X', la app se apaga
+                Application.Exit();
+            }
         }
     }
 }

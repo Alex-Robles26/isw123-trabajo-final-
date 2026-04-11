@@ -6,6 +6,8 @@ namespace PeluqueriaElCojo.Modelos
     // CONCEPTO: IComparable<T> para ranking de ventas
     public class Empleado : IComparable<Empleado>
     {
+        public string Clave { get; set; }
+        public int Id { get; set; }
         [Requerido("El nombre del barbero es obligatorio.")]
         public string Nombre { get; set; }
 

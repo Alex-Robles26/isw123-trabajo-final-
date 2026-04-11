@@ -9,52 +9,112 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using PeluqueriaElCojo.Utilidades;
+using PeluqueriaElCojo.Datos;
 
 namespace peluqueria_el_cojo
 {
     public partial class Form1 : Form
     {
-        // Esta lista es nuestra "base de datos" temporal en memoria
+        // 1. REPOSITORIOS PARA LA BASE DE DATOS 
+        private ClienteRepository _clienteRepo;
+        private EmpleadoRepository _empleadoRepo;
+        private ProductoRepository _productoRepo;
+
+        // 2. NUESTRAS LISTAS EN MEMORIA 
         private List<Cliente> listaClientes = new List<Cliente>();
         private List<Empleado> listaEmpleados = new List<Empleado>();
         private List<Producto> listaProductos = new List<Producto>();
-        // --- VARIABLES PARA FACTURACIÓN ---
+
+        // 3. VARIABLES PARA FACTURACIÓN
         private List<IFacturable> carritoCompras = new List<IFacturable>();
         private List<Servicio> catalogoServicios = new List<Servicio>();
+
         public Form1()
         {
             InitializeComponent();
-       
-        // Esto llena el ComboBox automáticamente con: Nuevo, Regular, VIP
-        cmbTipoCliente.DataSource = Enum.GetValues(typeof(TipoCliente));
 
-            // Llenamos los roles del empleado
+            AplicarPrivilegios();
+            _clienteRepo = new ClienteRepository();
+            _empleadoRepo = new EmpleadoRepository();
+            _productoRepo = new ProductoRepository();
+
+            // Llenamos los combos de la interfaz (como ya lo teníamos)
+            cmbTipoCliente.DataSource = Enum.GetValues(typeof(TipoCliente));
             cmbRolEmp.Items.Add("Barbero");
             cmbRolEmp.Items.Add("Administrador");
-            cmbRolEmp.SelectedIndex = 0; // Selecciona el primero por defecto
+            cmbRolEmp.SelectedIndex = 0;
 
+            // Catálogo de servicios fijos
             catalogoServicios.Add(new CorteNormal { PrecioBase = 400 });
             catalogoServicios.Add(new Degradado { PrecioBase = 400, Nivel = 2 });
             catalogoServicios.Add(new Afeitado { PrecioBase = 250, ConToallaCaliente = true });
             catalogoServicios.Add(new CorteCejas { PrecioBase = 150 });
-
             cmbServicios.DataSource = catalogoServicios;
             cmbServicios.DisplayMember = "NombreServicio";
+
+            // 👇 PROBAMOS LA CONEXIÓN Y CARGAMOS LOS DATOS
+            ProbarConexion();
+            CargarDatosDesdeBD();
+        }
+        private void ProbarConexion()
+        {
+            // Aquí llamamos a la clase estática Conexion.cs que creaste en la carpeta Datos
+            string mensaje;
+            if (!Conexion.ProbarConexion(out mensaje))
+            {
+                // Si la cadena de conexión está mal, saldrá un error aquí
+                MessageBox.Show(mensaje, "Error de Conexión a SQL Server", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
+        private void CargarDatosDesdeBD()
+        {
+            // 1. Le pedimos a los repositorios que vayan a SQL y nos traigan todo
+            listaClientes = _clienteRepo.ObtenerTodos();
+            listaEmpleados = _empleadoRepo.ObtenerTodos();
+            listaProductos = _productoRepo.ObtenerTodos();
+
+            // 2. Metemos esos datos en las tablitas visuales (DataGridViews)
+            dgvClientes.DataSource = null; dgvClientes.DataSource = listaClientes;
+            dgvEmpleados.DataSource = null; dgvEmpleados.DataSource = listaEmpleados;
+            dgvProductos.DataSource = null; dgvProductos.DataSource = listaProductos;
+
+            // 3. Actualizamos los combos de la pestaña de facturación
+            ActualizarCombosFacturacion();
+        }
+
+        private void AplicarPrivilegios()
+        {
+            var usuario = PeluqueriaElCojo.Utilidades.Sesion.UsuarioActual;
+            if (usuario == null) return; // Por seguridad
+
+            // Cambiamos el título de la ventana
+            this.Text = $"Peluquería El Cojo - Usuario: {usuario.Nombre} ({usuario.Rol})";
+
+           
+
+            if (usuario.Rol == "Barbero")
+            {
+                tabInventari.TabPages.Remove(tabEmpleados);  // Oculta la pestaña Empleados
+                tabInventari.TabPages.Remove(tabInventario);  // Oculta la pestaña Inventario
+
+                // Lo forzamos a facturar solo a su nombre para que no robe comisiones
+                cmbBarberoFac.Text = usuario.Nombre;
+                cmbBarberoFac.Enabled = false;
+                btnBackup.Visible = false; // Ocultamos el botón de backup
+            }
+            else if (usuario.Rol == "Recepcionista")
+            {
+                tabInventari.TabPages.Remove(tabEmpleados); // Solo ocultamos Empleados
+                btnBackup.Visible = false;
+            }
+            // Si es Administrador, no hacemos nada, lo ve todo.
+        }
         private void ActualizarCombosFacturacion()
         {
-            cmbClienteFac.DataSource = null;
-            cmbClienteFac.DataSource = listaClientes;
-            cmbClienteFac.DisplayMember = "Nombre";
-
-            cmbBarberoFac.DataSource = null;
-            cmbBarberoFac.DataSource = listaEmpleados;
-            cmbBarberoFac.DisplayMember = "Nombre";
-
-            cmbProductos.DataSource = null;
-            cmbProductos.DataSource = listaProductos;
-            cmbProductos.DisplayMember = "Nombre";
+            cmbClienteFac.DataSource = null; cmbClienteFac.DataSource = listaClientes; cmbClienteFac.DisplayMember = "Nombre";
+            cmbBarberoFac.DataSource = null; cmbBarberoFac.DataSource = listaEmpleados; cmbBarberoFac.DisplayMember = "Nombre";
+            cmbProductos.DataSource = null; cmbProductos.DataSource = listaProductos; cmbProductos.DisplayMember = "Nombre";
         }
         private void btnGuardarCliente_Click(object sender, EventArgs e)
         {
@@ -330,5 +390,36 @@ namespace peluqueria_el_cojo
             ActualizarTablaEmpleados(); // Para que se vea la nueva venta del barbero
         
     }
+
+        private void btnBackup_Click(object sender, EventArgs e)
+        {
+            SaveFileDialog dialog = new SaveFileDialog();
+            dialog.Filter = "Backup SQL Server (*.bak)|*.bak";
+            dialog.FileName = $"Backup_Peluqueria_{DateTime.Now:yyyyMMdd_HHmm}.bak";
+
+            if (dialog.ShowDialog() == DialogResult.OK)
+            {
+                try
+                {
+                    string ruta = dialog.FileName;
+                    string sql = $"BACKUP DATABASE PeluqueriaElCojo TO DISK = '{ruta}'";
+
+                    // Usamos nuestra clase de conexión
+                    using (System.Data.SqlClient.SqlConnection conn = PeluqueriaElCojo.Datos.Conexion.ObtenerConexion())
+                    {
+                        conn.Open();
+                        using (System.Data.SqlClient.SqlCommand cmd = new System.Data.SqlClient.SqlCommand(sql, conn))
+                        {
+                            cmd.ExecuteNonQuery();
+                        }
+                    }
+                    MessageBox.Show("Backup completado con éxito en:\n" + ruta, "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error al generar backup. Intente guardar en el Disco C: o Documentos.\nError: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
     }
 }

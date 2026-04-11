@@ -5,6 +5,8 @@ namespace PeluqueriaElCojo.Modelos
 {
     public class Cliente
     {
+        public int Id { get; set; }
+
         [Requerido("El nombre del cliente es obligatorio.")]
         public string Nombre { get; set; }
 
