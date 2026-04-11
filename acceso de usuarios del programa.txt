@@ -1,0 +1,17 @@
+Administrador (Rafael / El Cojo) - Tiene acceso a TODO y al botón de Backup:
+
+Cédula: 001-1234567-8
+
+Clave: admin123
+
+ Barbero (Juancho) - Solo puede ver facturación y cobrarse a sí mismo:
+
+Cédula: 001-7654321-0
+
+Clave: 1234
+
+ Recepcionista (María) - Puede ver facturación e inventario, pero NO empleados:
+
+Cédula: 001-9876543-2
+
+Clave: 1234
